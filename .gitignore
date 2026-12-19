@@ -1,0 +1,27 @@
+# Python environment
+.venv/
+venv/
+.venv-cloud/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Sensitive information
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Training artifacts
+datasets/
+checkpoints/
+logs/
+notebooks/
+
+# Temporary files
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db

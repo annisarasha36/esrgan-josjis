@@ -1,0 +1,76 @@
+{
+    "project_name": "ESRGAN_DIV2K_Josjis",
+    "experiment_id": "exp_001",
+    "architecture": "RRDBNet",
+    "architecture_file": "rrdbnet.py",
+    "architecture_sha256": "3a62aba8936c2eab9e357f618ba326d2b267794c804ba735da9370a0768f7fea",
+    "architecture_config": {
+        "in_channels": 3,
+        "out_channels": 3,
+        "num_features": 64,
+        "growth_channels": 32,
+        "num_rrdb": 8,
+        "residual_scaling": 0.2,
+        "scale": 4
+    },
+    "parameter_count": 5906627,
+    "scale": 4,
+    "training_dataset": "DIV2K",
+    "training_images": 800,
+    "validation_images": 20,
+    "testing_images": 80,
+    "input_color_space": "RGB",
+    "input_range": [
+        0.0,
+        1.0
+    ],
+    "output_range_after_clipping": [
+        0.0,
+        1.0
+    ],
+    "default_model": "ESRGAN-Best",
+    "best_gan_selection": "Lowest validation LPIPS",
+    "pytorch_version": "2.14.1+cu130",
+    "numpy_version": "2.4.6",
+    "lpips_version": "0.1.4",
+    "models": {
+        "RRDBNet-L1": {
+            "filename": "rrdbnet_l1_x4.pth",
+            "training_step": 10000,
+            "weight_digest": "82fada84788f4e8159ce5e0d216a97f544be4124f72f5bab62a2a91d7de62dd4",
+            "file_sha256": "dd67a05907fad5640891c9fc96f2a47327a296c7280103bb5235d3c51c1d0a2b",
+            "test_metrics": {
+                "psnr": 27.8069651079729,
+                "ssim": 0.7896954476833343,
+                "lpips": 0.3121212858706713
+            }
+        },
+        "ESRGAN-Best": {
+            "filename": "esrgan_best_x4.pth",
+            "training_step": 3000,
+            "weight_digest": "64d2e9c668c47e6d7897b38da4e401626e3ace6445e67181801847cd06bfca27",
+            "file_sha256": "07eace02cf752525ea8a68a7e925215c0f1ba4520e40384b0de68f91f826fe05",
+            "test_metrics": {
+                "psnr": 25.41835783804247,
+                "ssim": 0.7540779773145914,
+                "lpips": 0.2602206320501864
+            }
+        },
+        "ESRGAN-Final": {
+            "filename": "esrgan_final_x4.pth",
+            "training_step": 5000,
+            "weight_digest": "39c5a35177e903d398ff53c71965e6a805ff4bbb48880f5d61bbce881e637a12",
+            "file_sha256": "96728fd34e8477bf7401630e51bfc11341381a186546a0879c3c620b7e22b444",
+            "test_metrics": {
+                "psnr": 26.111865794387292,
+                "ssim": 0.7534862477332354,
+                "lpips": 0.26376752397045494
+            }
+        }
+    },
+    "bicubic_reference": {
+        "psnr": 26.61037151182807,
+        "ssim": 0.749692752212286,
+        "lpips": 0.4216549822129309
+    }
+}
