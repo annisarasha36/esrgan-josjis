@@ -41,9 +41,9 @@ METHODS = [
 
 SCALE = 4
 
-MAX_LR_PIXELS = 65536
+MAX_LR_PIXELS =262144
 
-MAX_LR_SIDE = 256
+MAX_LR_SIDE = 512
 
 MAX_HR_PIXELS = MAX_LR_PIXELS * SCALE**2
 
@@ -341,34 +341,46 @@ def run_super_resolution(
     else:
 
         if model is None:
-
             raise ValueError(
                 "Generator model is required."
             )
 
-        try:
+        input_pixels = lr.shape[-2] * lr.shape[-1]
 
-            sr = model(
-                lr.to(device)
-            ).float().cpu()
-
-        except torch.cuda.OutOfMemoryError:
-
-            if not str(device).startswith("cuda"):
-
-                raise
+        if str(device) == "cpu" and input_pixels > 65536:
 
             inference_mode = "Tiled inference"
-
-        if inference_mode == "Tiled inference":
-
-            torch.cuda.empty_cache()
 
             sr = tiled_inference(
                 model,
                 lr,
-                device
+                device,
+                tile_size=128,
+                halo=128
             )
+
+        else:
+
+            try:
+
+                sr = model(
+                    lr.to(device)
+                ).float().cpu()
+
+            except torch.cuda.OutOfMemoryError:
+
+                if not str(device).startswith("cuda"):
+                    raise
+
+                torch.cuda.empty_cache()
+
+                inference_mode = "Tiled inference"
+
+                sr = tiled_inference(
+                    model,
+                    lr,
+                    device
+                )
 
     expected_shape = (
         1,

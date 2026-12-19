@@ -191,8 +191,10 @@ with demo_tab:
             )
 
         st.caption(
-            "Untuk demo, gunakan gambar LR maksimal "
-            "256 piksel per sisi dan 65.536 piksel total."
+            "Gunakan gambar LR maksimal "
+            "512 piksel per sisi dan 262.144 piksel total. "
+            "Gambar berukuran besar dapat membutuhkan "
+            "waktu pemrosesan lebih lama."
         )
 
 
